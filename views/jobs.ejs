@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>रोजगारमंत्र 2025 - Latest Government Jobs</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- ================= HEADER / LOGO ================= -->
+  <header class="header">
+    <div class="header-container">
+      <h1 class="logo">रोजगारमंत्र</h1>
+    </div>
+  </header>
+
+  <!-- ================= SEARCH + FILTER ================= -->
+  <section class="search-filter-bar">
+    <form method="GET" action="/" class="search-filter-form">
+
+      <!-- Search -->
+      <div class="form-group">
+        <label for="search" class="sr-only">Search Jobs</label>
+        <input
+          type="text"
+          id="search"
+          name="search"
+          placeholder="Search job title, exam, department..."
+          value="<%= typeof search !== 'undefined' ? search : '' %>"
+        />
+      </div>
+
+      <!-- Education Filter -->
+      <div class="form-group">
+        <label for="education" class="sr-only">Filter by Education</label>
+        <select id="education" name="education">
+          <option value="">All Education</option>
+          <% if (typeof educationOptions !== 'undefined') { %>
+            <% educationOptions.forEach(opt => { %>
+              <option value="<%= opt %>" <%= education === opt ? 'selected' : '' %>><%= opt %></option>
+            <% }) %>
+          <% } %>
+        </select>
+      </div>
+
+      <!-- Department Filter -->
+      <div class="form-group">
+        <label for="department" class="sr-only">Filter by Department</label>
+        <select id="department" name="department">
+          <option value="">All Departments</option>
+          <% if (typeof departmentOptions !== 'undefined') { %>
+            <% departmentOptions.forEach(dep => { %>
+              <option value="<%= dep %>" <%= department === dep ? 'selected' : '' %>><%= dep %></option>
+            <% }) %>
+          <% } %>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-group">
+        <button type="submit" class="btn btn-search">Search</button>
+      </div>
+
+    </form>
+  </section>
+
+  <!-- ================= MAIN LAYOUT ================= -->
+  <div class="main-layout">
+
+    <!-- Left Sidebar: Categories -->
+    <aside class="left-sidebar">
+      <h3>Job Categories</h3>
+      <ul class="menu-list">
+        <% if (!groupedJobs || Object.keys(groupedJobs).length === 0) { %>
+          <li>No categories available</li>
+        <% } else { %>
+          <% Object.keys(groupedJobs).forEach(edu => { %>
+            <li>
+              <a href="#<%= edu.replace(/\s+/g, '-').toLowerCase() %>">
+                <%= edu %> <span class="count">(<%= groupedJobs[edu].length %>)</span>
+              </a>
+            </li>
+          <% }) %>
+        <% } %>
+      </ul>
+    </aside>
+
+    <!-- Main Job List -->
+    <main class="job-list-container">
+      <% if (!groupedJobs || Object.keys(groupedJobs).length === 0) { %>
+        <p class="no-jobs">No government jobs found. Check back later.</p>
+      <% } else { %>
+        <% Object.keys(groupedJobs).forEach(edu => { %>
+          <section class="education-section" id="<%= edu.replace(/\s+/g, '-').toLowerCase() %>">
+            <h2><%= edu %> Jobs (<%= groupedJobs[edu].length %>)</h2>
+
+            <% groupedJobs[edu].forEach(job => { %>
+              <div class="job-item">
+                <a href="/job/<%= job._id %>" class="job-title">
+                  <%= job.title %>
+                </a>
+              </div>
+            <% }) %>
+          </section>
+        <% }) %>
+      <% } %>
+    </main>
+
+    <!-- Right Sidebar: Ads -->
+      <!-- <aside class="right-sidebar">
+          <% for (let i = 0; i < 4; i++) { %>
+            <div class="ad-placeholder">
+              <img src="https://picsum.photos/300/250?random=<%= i + 1 %>" alt="Ad Banner <%= i+1 %>" />
+            </div>
+          <% } %>
+      </aside> -->
+
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    © 2025 रोजगारमंत्र | Simple & Clean Government Job Portal
+  </footer>
+
+</body>
+</html>

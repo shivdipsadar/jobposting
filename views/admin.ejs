@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Post Government Job</title>
+  <style>
+/* ================= Reset ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  width: 100%;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #EBF4DD; /* light green background */
+  color: #3B4953;      /* dark slate text */
+}
+
+/* ================= Header ================= */
+header {
+  width: 100%;
+  background: #5A7863; /* dark green header */
+  color: #EBF4DD;
+  padding: 15px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+header nav {
+  display: flex;
+  gap: 20px;
+}
+
+header nav a {
+  color: #EBF4DD;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+header nav a.active,
+header nav a:hover {
+  background: #3B4953;
+}
+
+/* ================= Main Container ================= */
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #EBF4DD;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* ================= Form Styles ================= */
+.form-container h2 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  color: #5A7863;
+}
+
+form .form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+form label {
+  margin-bottom: 6px;
+  font-weight: bold;
+  color: #3B4953;
+}
+
+form input[type="text"],
+form input[type="url"],
+form input[type="password"],
+form textarea,
+form select {
+  padding: 10px 12px;
+  border: 1px solid #90AB8B;
+  border-radius: 4px;
+  font-size: 14px;
+  width: 100%;
+  background: #fff;
+  color: #3B4953;
+}
+
+form textarea {
+  resize: vertical;
+}
+
+.fee-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  margin-top: 20px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: bold;
+  background: #5A7863;
+  color: #EBF4DD;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #3B4953;
+}
+
+/* ================= Footer ================= */
+footer {
+  background: #5A7863;
+  color: #EBF4DD;
+  text-align: center;
+  padding: 12px;
+  margin-top: 40px;
+  font-size: 14px;
+}
+
+/* ================= Responsive ================= */
+@media (max-width: 768px) {
+  header nav {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fee-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+</head>
+<body>
+  <header>
+    <h1>Govt Job Portal - Admin</h1>
+    <nav>
+      <a href="/">All Jobs</a>
+      <a href="/admin" class="active">Post New Job</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="form-container">
+      <h2>Post New Government Job</h2>
+      <form action="/admin/post" method="POST">
+
+        <div class="form-group">
+          <label>Admin Password</label>
+          <input type="password" name="password" required placeholder="Enter admin password">
+        </div>
+
+        <div class="form-group">
+          <label>Job Title</label>
+          <input type="text" name="title" required placeholder="e.g. Junior Engineer (Civil)">
+        </div>
+
+        <div class="form-group">
+          <label>Department / Organization</label>
+          <input type="text" name="department" required placeholder="e.g. Maharashtra PWD, SSC, RRB">
+        </div>
+
+        <div class="form-group">
+          <label>Exam Name</label>
+          <input type="text" name="examName" required placeholder="e.g. MPSC Civil Engineering Exam 2025">
+        </div>
+
+        <div class="form-group">
+          <label>Educational Qualification (Manual)</label>
+          <textarea name="qualification" rows="3" required 
+            placeholder="e.g. B.E./B.Tech in Civil Engineering from recognized university"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Salary / Pay Scale</label>
+          <input type="text" name="salary" required placeholder="e.g. ₹44,900 - ₹1,42,400 (Level 7)">
+        </div>
+
+        <div class="form-group">
+          <label>Total Vacancies (Optional)</label>
+          <input type="text" name="vacancy" placeholder="e.g. 1250">
+        </div>
+
+        <div class="form-group">
+          <label>Last Date to Apply</label>
+          <input type="text" name="lastDate" required placeholder="e.g. 10-Jan-2026">
+        </div>
+
+        <div class="form-group">
+          <label>Official Notification PDF Link <small>(must be direct PDF URL)</small></label>
+          <input type="url" name="notificationLink" required placeholder="https://example.com/notification.pdf">
+        </div>
+
+        <div class="form-group">
+          <label>Official Apply Link (Optional)</label>
+          <input type="url" name="applyLink" placeholder="https://apply.online.in">
+        </div>
+
+        <div class="form-group">
+          <label>Job Description / Important Notes</label>
+          <textarea name="description" rows="5" required placeholder="Selection process, age limit, important dates..."></textarea>
+        </div>
+
+        <h3 style="margin-top: 2rem; color: #2c3e50;">Application Fee (Category-wise)</h3>
+        <div class="fee-grid">
+          <div class="form-group"><label>General</label><input type="text" name="applicationFee[general]" value="₹100"></div>
+          <div class="form-group"><label>OBC / EWS</label><input type="text" name="applicationFee[obc]" value="₹100"></div>
+          <div class="form-group"><label>SC / ST</label><input type="text" name="applicationFee[sc_st]" value="Nil"></div>
+          <div class="form-group"><label>PwD</label><input type="text" name="applicationFee[pwd]" value="Nil"></div>
+          <div class="form-group"><label>Ex-Servicemen</label><input type="text" name="applicationFee[ex_servicemen]" value="Nil"></div>
+          <div class="form-group"><label>Women</label><input type="text" name="applicationFee[women]" value="Nil"></div>
+        </div>
+
+        <div class="form-group">
+          <label>Minimum Education Category (for grouping)</label>
+          <select name="education" required>
+            <option value="" disabled selected>Select category for display</option>
+            <option>Below 10th</option>
+            <option>10th Pass</option>
+            <option>12th Pass</option>
+            <option>Graduate</option>
+            <option>Post Graduate</option>
+            <option>Diploma/ITI</option>
+            <option>Professional Degree</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">Post Government Job</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>&copy; 2025 Govt Job Portal India</footer>
+</body>
+</html>

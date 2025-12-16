@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= job.title %> - रोजगारमंत्र</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <!-- ================= Header ================= -->
+  <header>
+    <div class="header-container navbar-only-logo">
+      <div class="logo-wrapper">
+        <h1 class="site-logo">
+          <a href="/">रोजगारमंत्र</a>
+        </h1>
+        <span class="logo-subtitle">सरकारी नौकरी</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Main Content ================= -->
+  <main class="job-details-container">
+
+    <!-- ===== Breadcrumb ===== -->
+    <div class="breadcrumb">
+      <a href="/">Home</a> &raquo;
+      <span><%= job.title %></span>
+    </div>
+
+    <!-- ===== Job Header ===== -->
+    <section class="job-details-header">
+      <h1><%= job.title %></h1>
+      <p class="job-meta">
+        <strong><%= job.department %></strong> • <%= job.examName %>
+      </p>
+    </section>
+
+    <!-- ===== Job Info Table ===== -->
+    <section class="job-info-table">
+      <table>
+        <tr>
+          <th>Post Name</th>
+          <td><%= job.title %></td>
+        </tr>
+        <tr>
+          <th>Department</th>
+          <td><%= job.department %></td>
+        </tr>
+        <tr>
+          <th>Qualification</th>
+          <td><%= job.qualification %></td>
+        </tr>
+        <tr>
+          <th>Salary</th>
+          <td><%= job.salary %></td>
+        </tr>
+        <% if (job.vacancy) { %>
+        <tr>
+          <th>Total Vacancies</th>
+          <td><%= job.vacancy %></td>
+        </tr>
+        <% } %>
+        <tr>
+          <th>Last Date to Apply</th>
+          <td class="highlight"><%= job.lastDate %></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ===== Application Fee ===== -->
+    <section class="job-fee">
+      <h2>Application Fee</h2>
+      <table>
+        <tr>
+          <th>Category</th>
+          <th>Fee</th>
+        </tr>
+        <tr>
+          <td>General</td>
+          <td><%= job.applicationFee.general %></td>
+        </tr>
+        <tr>
+          <td>OBC / EWS</td>
+          <td><%= job.applicationFee.obc || job.applicationFee.ews || '₹100' %></td>
+        </tr>
+        <tr>
+          <td>SC / ST</td>
+          <td><%= job.applicationFee.sc_st %></td>
+        </tr>
+        <tr>
+          <td>Women / PwD</td>
+          <td><%= job.applicationFee.women %></td>
+        </tr>
+      </table>
+    </section>
+
+    <!-- ===== Job Description ===== -->
+    <section class="job-description">
+      <h2>Job Description</h2>
+      <p><%= job.description %></p>
+    </section>
+
+    <!-- ===== Important Links ===== -->
+    <section class="job-actions">
+      <a 
+        href="<%= job.notificationLink %>" 
+        target="_blank"
+        class="btn primary"
+      >
+        📄 Download Official Notification
+      </a>
+
+      <% if (job.applyLink) { %>
+        <a 
+          href="<%= job.applyLink %>" 
+          target="_blank"
+          class="btn secondary"
+        >
+          Apply Online
+        </a>
+      <% } %>
+    </section>
+
+    <p class="posted-date">
+      Posted on: <%= new Date(job.createdAt).toLocaleDateString('en-IN') %>
+    </p>
+
+  </main>
+
+  <!-- ================= Footer ================= -->
+  <footer>
+    © 2025 रोजगारमंत्र | Simple, Clean & Ad-Friendly Design
+  </footer>
+
+</body>
+</html>
